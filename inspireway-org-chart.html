@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspireway organization chart</title>
+<meta name="claude:search" content="An organization chart for Inspireway showing a three-person board of directors at the top and two staff roles, an accountant and an admin assistant, reporting to the board. Names can be edited by clicking them. It looks like a clean corporate org chart or company hierarchy diagram with connector lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4eeea);--mute:light-dark(#5c5c5c,#b9aea8);--acc:#ff4a1c;--card:light-dark(#fff,#1d1512);--line:light-dark(#111,#f4eeea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:36px 20px 30px}
+header div,main{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(40px,8vw,72px)/1.02 "Sofia Sans Condensed",sans-serif;margin:0}
+header p{margin:8px 0 0;font-size:17px}
+main{padding:44px 16px 56px;text-align:center}
+h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.p{background:var(--card);border:2px solid var(--line);padding:16px 18px;width:240px;text-align:left}
+.p.d{border-color:var(--acc);border-width:3px}
+.n{font-weight:600;font-size:19px;line-height:1.25;outline:none;border-radius:2px}
+.n:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+.r{color:var(--mute);font-size:15px;margin-top:4px}
+.board{display:inline-block;border:3px dashed var(--acc);padding:22px 20px 24px}
+.v{width:3px;height:44px;background:var(--line);margin:0 auto}
+.staff{position:relative;display:inline-flex;gap:40px;padding-top:44px}
+.staff::before{content:"";position:absolute;top:0;left:120px;right:120px;height:3px;background:var(--line)}
+.staff .p{position:relative}
+.staff .p::before{content:"";position:absolute;top:-46px;left:50%;width:3px;height:44px;background:var(--line);transform:translateX(-50%)}
+.tip{color:var(--mute);font-size:14px;margin-top:40px}
+@media(max-width:600px){
+.staff{flex-direction:column;gap:18px;padding-top:0}
+.staff::before,.staff .p::before{display:none}
+.p{width:min(100%,300px)}
+}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.tip{display:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Inspireway</h1>
+<p>Organization chart · 5 people</p>
+</div></header>
+<main>
+<section class="board">
+<h2>Board of Directors</h2>
+<div class="row" id="dirs"></div>
+</section>
+<div class="v"></div>
+<div class="staff" id="staff"></div>
+<p class="tip">Click any name to correct the spelling or add a name.</p>
+</main>
+<script>
+{
+const dirs=[["Your name","Director"],["Syed Mohammed Hussain","Director"],["Reema Isara","Director"]];
+const staff=[["Hemala","Accountant"],["Girija","Admin Assistant"]];
+const card=([n,r],i,d)=>`<div class="p${d?' d':''}"><div class="n" contenteditable="true" spellcheck="false" data-k="${d?'d':'s'}${i}">${n}</div><div class="r">${r}</div></div>`;
+document.getElementById('dirs').innerHTML=dirs.map((x,i)=>card(x,i,1)).join('');
+document.getElementById('staff').innerHTML=staff.map((x,i)=>card(x,i,0)).join('');
+for(const el of document.querySelectorAll('.n')){
+  try{const s=localStorage.getItem('iw-'+el.dataset.k);if(s)el.textContent=s}catch(e){}
+  el.addEventListener('input',()=>{try{localStorage.setItem('iw-'+el.dataset.k,el.textContent)}catch(e){}});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}});
+}
+}
+</script>
+</body>
+</html>
