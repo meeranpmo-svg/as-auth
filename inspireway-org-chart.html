@@ -51,11 +51,11 @@ h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 16px}
 </section>
 <div class="v"></div>
 <div class="staff" id="staff"></div>
-<p class="tip">Click any name to correct the spelling or add a name.</p>
+<p class="tip">Click any name to correct the spelling.</p>
 </main>
 <script>
 {
-const dirs=[["Your name","Director"],["Syed Mohammed Hussain","Director"],["Reema Isara","Director"]];
+const dirs=[["Syed Mohamed","Director"],["Syed Mohammed Hussain","Director"],["Reema Isara","Director"]];
 const staff=[["Hemala","Accountant"],["Girija","Admin Assistant"]];
 const card=([n,r],i,d)=>`<div class="p${d?' d':''}"><div class="n" contenteditable="true" spellcheck="false" data-k="${d?'d':'s'}${i}">${n}</div><div class="r">${r}</div></div>`;
 document.getElementById('dirs').innerHTML=dirs.map((x,i)=>card(x,i,1)).join('');
